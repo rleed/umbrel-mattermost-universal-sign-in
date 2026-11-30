@@ -384,11 +384,11 @@ app.get(opts.route, function (req, res) {
   // sanity check domain name
   const proto = req.protocol
   const domain = req.get('host')
-  if (`https://${domain}` != opts.mattermost) {
-    console.log(`domain mismatch: https://${domain} vs ${opts.mattermost}`)
-    res.redirect(opts.mattermost)
-    return
-  }
+//  if (`https://${domain}` != opts.mattermost) {
+//    console.log(`domain mismatch: https://${domain} vs ${opts.mattermost}`)
+//    res.redirect(opts.mattermost)
+//    return
+//  }
 
   // establish block time
   fetch(`${opts.mempool}/api/blocks/tip/hash`).then(r => r.text()).then(text => {
