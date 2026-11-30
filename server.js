@@ -382,10 +382,11 @@ function verify(id, message, sig, ...aux) {
 app.get(opts.route, function (req, res) {
 
   // sanity check domain name
-  const proto = req.protocol
+  let proto = req.protocol
   let domain = req.get('host')
-  if (`https://${domain}` != opts.mattermost) {
-    console.log(`domain mismatch: https://${domain} vs ${opts.mattermost}`)
+  if (`${proto}://${domain}` != opts.mattermost) {
+    console.log(`domain mismatch: ${proto}://${domain} vs ${opts.mattermost}`)
+    proto = 'https'
     domain = opts.mattermost.replace(/^https?:\/\//i, '')
     //res.redirect(opts.mattermost)
     //return
