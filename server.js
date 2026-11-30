@@ -96,6 +96,10 @@ let team_id = undefined
 var app = express()
 var app_options = {}
 app.disable('etag')
+app.use((req, res, next) => {
+  res.set('Connection', 'close')
+  next()
+})
 
 
 function base64ToBytes(base64) {
